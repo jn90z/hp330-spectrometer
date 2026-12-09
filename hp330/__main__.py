@@ -5,6 +5,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+from .chromaticity import ChromaticityChart
 from .live import LiveReadback
 from .readback import Readback, demo_readback, export_spectrum, load_readback
 
@@ -44,6 +45,8 @@ class Viewer:
         self.tabs.pack(fill="both", expand=True)
         self.live = LiveReadback(self.tabs)
         self.tabs.add(self.live, text="Live USB")
+        self.chromaticity = ChromaticityChart(self.tabs)
+        self.tabs.add(self.chromaticity, text="CIE Chromaticity")
 
         spectrum_tab = ttk.Frame(self.tabs, padding=12)
         records_tab = ttk.Frame(self.tabs, padding=12)

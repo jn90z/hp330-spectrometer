@@ -29,6 +29,20 @@ implemented. Live CCT, CRI, illuminance, and spectrum decoding are pending
 a verified measurement response. See [protocol notes](docs/protocol-notes.md)
 and the capture workflow under [Hardware testing](#hardware-testing).
 
+### CIE 1931 chromaticity
+
+Open **CIE Chromaticity** for the 2° standard-observer diagram. The chart
+uses equal x/y scale, wavelength labels in nm, and a crosshair with numeric
+coordinates. **Simulate readings** exercises the moving marker without a
+meter. The chart accepts decoded x,y pairs from a single measurement.
+A physical meter cannot drive the marker until its response is decoded.
+
+The spectral locus uses 5 nm samples from the
+[CIE 1931 2° color-matching functions](https://cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer)
+as tabulated in [Colour](https://github.com/colour-science/colour/blob/develop/colour/colorimetry/datasets/cmfs.py).
+Coordinates were computed as x = X/(X+Y+Z) and y = Y/(X+Y+Z). The colored
+outline is a display approximation.
+
 [Offline CSV viewer and demo](docs/readback-viewer.md)
 
 ## Current status
