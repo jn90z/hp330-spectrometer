@@ -5,6 +5,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+from .live import LiveReadback
 from .readback import Readback, demo_readback, export_spectrum, load_readback
 
 
@@ -35,19 +36,22 @@ class Viewer:
         ttk.Button(toolbar, text="Load demo", command=self.load_demo).pack(side="right")
         ttk.Button(toolbar, text="Open CSV…", command=self.open_file).pack(side="right", padx=8)
 
-        self.filename = tk.StringVar(value="No readback open")
-        self.summary = tk.StringVar(value="Open an HP330 CSV export or load the synthetic demo.")
+        self.filename = tk.StringVar(value="")
+        self.summary = tk.StringVar(value="")
         ttk.Label(layout, textvariable=self.filename, style="Name.TLabel").pack(anchor="w")
         ttk.Label(layout, textvariable=self.summary).pack(anchor="w", pady=(3, 12))
-        tabs = ttk.Notebook(layout)
-        tabs.pack(fill="both", expand=True)
+        self.tabs = ttk.Notebook(layout)
+        self.tabs.pack(fill="both", expand=True)
+        self.live = LiveReadback(self.tabs)
+        self.tabs.add(self.live, text="Live USB")
 
-        spectrum_tab = ttk.Frame(tabs, padding=12)
-        records_tab = ttk.Frame(tabs, padding=12)
-        source_tab = ttk.Frame(tabs, padding=12)
-        tabs.add(spectrum_tab, text="Spectrum")
-        tabs.add(records_tab, text="Measurement records")
-        tabs.add(source_tab, text="Source CSV")
+        spectrum_tab = ttk.Frame(self.tabs, padding=12)
+        records_tab = ttk.Frame(self.tabs, padding=12)
+        source_tab = ttk.Frame(self.tabs, padding=12)
+        self.spectrum_tab = spectrum_tab
+        self.tabs.add(spectrum_tab, text="Spectrum")
+        self.tabs.add(records_tab, text="Measurement records")
+        self.tabs.add(source_tab, text="Source CSV")
 
         actions = ttk.Frame(spectrum_tab)
         actions.pack(fill="x", pady=(0, 8))
@@ -101,6 +105,7 @@ class Viewer:
 
     def show_readback(self, readback: Readback, name: str):
         self.readback = readback
+        self.tabs.select(self.spectrum_tab)
         self.filename.set(name)
         count = len(readback.spectrum)
         if count:

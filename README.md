@@ -4,22 +4,32 @@ Reverse-engineering and Windows integration project for the HP330 / HPCS-330 han
 
 The goal is to communicate directly with the instrument over USB, automate measurements, log results, and provide a Windows desktop GUI without depending on the vendor application.
 
-## Readback viewer
+## Live USB readback viewer
 
-The desktop viewer opens CSV exports from the HP330 or HPCS-330X software. It
-plots the spectrum, shows measurement records and the source CSV, and exports
-recognized spectrum points as a two-column CSV.
-
-On Windows, install Python 3.10 or newer with Tcl/Tk support. Open a terminal
-in this repository and run:
+On Windows, install Python 3.10 or newer with Tcl/Tk support and run these
+commands from this repository.
 
 ```powershell
-py -m hp330 --demo
-py -m hp330 "C:\path\to\measurement.csv"
+py -m pip install -r requirements.txt
+py -m hp330
 ```
 
-Use `python3 -m hp330` on other systems with Tk installed. The viewer uses
-only the Python standard library. See [Readback formats and verification](docs/readback-viewer.md).
+Put the HP330 in **Serial Communication** mode, connect it by USB, and close
+the vendor application so it releases the COM port. In **Live USB**, select
+the COM port and serial settings, then choose **Connect**. The port list puts
+USB devices matching the observed HP330 hardware ID first. The default
+9600 baud and no parity are starting settings. The repo documents two candidate
+baud rates, and the correct model-specific settings still need verification.
+
+The **Live USB** tab displays incoming bytes in hex and ASCII as they arrive.
+**Record bytes…** saves incoming data to a binary file starting when recording
+begins. The connection sends no serial commands. A meter that waits for a
+host request may stay silent until its command sequence is verified and
+implemented. Live CCT, CRI, illuminance, and spectrum decoding are pending
+a verified measurement response. See [protocol notes](docs/protocol-notes.md)
+and the capture workflow under [Hardware testing](#hardware-testing).
+
+[Offline CSV viewer and demo](docs/readback-viewer.md)
 
 ## Current status
 
