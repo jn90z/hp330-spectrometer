@@ -4,6 +4,23 @@ Reverse-engineering and Windows integration project for the HP330 / HPCS-330 han
 
 The goal is to communicate directly with the instrument over USB, automate measurements, log results, and provide a Windows desktop GUI without depending on the vendor application.
 
+## Readback viewer
+
+The desktop viewer opens CSV exports from the HP330 or HPCS-330X software. It
+plots the spectrum, shows measurement records and the source CSV, and exports
+recognized spectrum points as a two-column CSV.
+
+On Windows, install Python 3.10 or newer with Tcl/Tk support. Open a terminal
+in this repository and run:
+
+```powershell
+py -m hp330 --demo
+py -m hp330 "C:\path\to\measurement.csv"
+```
+
+Use `python3 -m hp330` on other systems with Tk installed. The viewer uses
+only the Python standard library. See [Readback formats and verification](docs/readback-viewer.md).
+
 ## Current status
 
 The vendor installer `OHSP330_Setup1.60.9-241213.exe` has been unpacked and analyzed.
